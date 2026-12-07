@@ -1,5 +1,5 @@
 /**
- * Black Friday pricing.
+ * Sale pricing.
  *
  * TIERS: Carmel's deal is "2 for $40, 1 for $22". The per-jar rate at two
  * carries on up the quantity picker rather than stopping at two, so three is
@@ -7,22 +7,26 @@
  * extra jar costs the same as the last one, and nobody is ever better off
  * removing a jar.
  *
- * TIME ZONE: southern California is back on PST (UTC-8) by late November, so
- * Black Friday 2026 starts 2026-11-27T00:00:00-08:00 and the week closes at
- * the end of Friday 2026-12-04.
+ * TIME ZONE: southern California is on PST (UTC-8) through the winter. The
+ * deal opened on Black Friday and now runs to the end of the year, closing
+ * with the last minute of 31 December.
+ *
+ * NAME: it is no longer Black Friday week, so the shop can't go on calling it
+ * that into the new year. Change the one string below and the name follows
+ * everywhere — the page, the cart, the Stripe line item and the order record.
  *
  * Everything on the page derives from the two ISO constants below, and the
  * only price that reaches Stripe is the one `salePricing` returns on the
  * server. Nothing about the amount comes from the browser.
  */
 
-export const SALE_NAME = "Black Friday";
+export const SALE_NAME = "Holiday Sale";
 
 export const SALE_START_ISO =
   process.env.NEXT_PUBLIC_SALE_START_AT ?? "2026-11-27T00:00:00-08:00";
 
 export const SALE_END_ISO =
-  process.env.NEXT_PUBLIC_SALE_END_AT ?? "2026-12-04T23:59:00-08:00";
+  process.env.NEXT_PUBLIC_SALE_END_AT ?? "2026-12-31T23:59:00-08:00";
 
 export const SALE_START = new Date(SALE_START_ISO);
 export const SALE_END = new Date(SALE_END_ISO);
@@ -95,24 +99,10 @@ export function salePricing(
   };
 }
 
-/** Whole days/hours/minutes/seconds until the sale closes, floored at zero. */
-export function timeUntilSaleEnds(now: number = Date.now()) {
-  const ms = Math.max(0, SALE_END.getTime() - now);
-  const total = Math.floor(ms / 1000);
-  return {
-    done: ms === 0,
-    days: Math.floor(total / 86400),
-    hours: Math.floor((total % 86400) / 3600),
-    minutes: Math.floor((total % 3600) / 60),
-    seconds: total % 60,
-  };
-}
-
 const PACIFIC = { timeZone: "America/Los_Angeles" } as const;
 
-/** "Friday, December 4" */
+/** "December 31" */
 export const SALE_END_DATE = new Intl.DateTimeFormat("en-US", {
-  weekday: "long",
   month: "long",
   day: "numeric",
   ...PACIFIC,
@@ -131,9 +121,16 @@ export const SALE_END_ZONE =
     .formatToParts(SALE_END)
     .find((part) => part.type === "timeZoneName")?.value ?? "";
 
-/** "Friday, December 4 at 11:59 PM PST" */
+/** "December 31 at 11:59 PM PST" */
 export const SALE_END_LABEL =
   `${SALE_END_DATE} at ${SALE_END_TIME} ${SALE_END_ZONE}`.trim();
+
+/**
+ * How long the deal is good for, in the shop's own words. This and
+ * SALE_END_LABEL are what took over from the countdown: this one says it the
+ * way a person would, that one gives the exact minute it closes.
+ */
+export const SALE_PITCH = "Good through the end of the year";
 
 /**
  * Whole dollars read better on a sale badge than "$40.00", so the cents are

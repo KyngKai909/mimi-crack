@@ -8,11 +8,11 @@ import {
   SALE_DEAL_LINE,
   SALE_END_LABEL,
   SALE_NAME,
+  SALE_PITCH,
   SALE_SINGLE_LINE,
   SALE_TIER_NOTE,
 } from "@/lib/sale";
 import { useSaleLive } from "@/lib/useSaleLive";
-import { SaleCountdown } from "./SaleCountdown";
 
 /** Dismissal is remembered for the visit, not forever: a sale that runs a
  *  week shouldn't nag on every page view, and shouldn't be gone for good
@@ -140,13 +140,7 @@ export function SalePopup({ saleOn }: { saleOn: boolean }) {
         </div>
 
         <div className="px-7 pb-8 pt-1">
-          <p className="eyebrow text-pistachio">
-            {SALE_NAME}
-            <span aria-hidden="true" className="px-2.5 text-shell/25">
-              ·
-            </span>
-            <span className="text-shell/45">One week only</span>
-          </p>
+          <p className="eyebrow text-pistachio">{SALE_NAME}</p>
 
           <p id="sale-popup-title" className="display display-lg mt-4">
             {SALE_DEAL_LINE}
@@ -163,14 +157,14 @@ export function SalePopup({ saleOn }: { saleOn: boolean }) {
             {SALE_TIER_NOTE}
           </p>
 
-          <SaleCountdown className="mt-6" />
-
           <Link href="/product" onClick={close} className="pill pill-invert mt-7 w-full">
             Shop the jar
             <span aria-hidden="true">→</span>
           </Link>
 
-          <p className="mt-5 text-center text-xs text-shell/40">Ends {SALE_END_LABEL}</p>
+          <p className="mt-5 text-center text-xs text-shell/40">
+            {SALE_PITCH}. Ends {SALE_END_LABEL}.
+          </p>
         </div>
       </div>
     </div>
