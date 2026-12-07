@@ -5,17 +5,19 @@ import {
   SALE_END_LABEL,
   SALE_NAME,
   SALE_SINGLE_LINE,
-  SALE_TIER_NOTE,
 } from "@/lib/sale";
 import { useSaleLive } from "@/lib/useSaleLive";
-import { SaleCountdown } from "./SaleCountdown";
 
 /**
  * The sale, stated on the product page directly above the buy controls.
  *
- * Built on the site's dark card — forest, 1.5rem corners, shell type — the
+ * Built on the site's dark card: forest, 1.5rem corners, shell type, the
  * same one the net-weight panel uses further down the page, so it reads as
  * part of the page rather than something bolted onto it.
+ *
+ * Three lines and no more. It sits directly above the price and the quantity
+ * picker, which answer anything it leaves out, so every extra sentence here
+ * was only pushing the buy controls further down the page.
  *
  * `saleOn` is what the server believed when it rendered; the hook takes over
  * after hydration so a page left open past the deadline puts itself away
@@ -26,7 +28,7 @@ export function SaleBanner({ saleOn }: { saleOn: boolean }) {
   if (!on) return null;
 
   return (
-    <div className="relative overflow-hidden rounded-[1.5rem] bg-forest p-7 text-shell">
+    <div className="relative overflow-hidden rounded-[1.5rem] bg-forest px-7 py-6 text-shell">
       {/* The product's own green, thrown soft behind the type — the one
           flourish, and it stays under everything. */}
       <div
@@ -35,27 +37,20 @@ export function SaleBanner({ saleOn }: { saleOn: boolean }) {
       />
 
       <div className="relative">
-        <p className="eyebrow text-pistachio">
-          {SALE_NAME}
-          <span aria-hidden="true" className="px-2.5 text-shell/25">
-            ·
-          </span>
-          <span className="text-shell/45">One week only</span>
-        </p>
+        <p className="eyebrow text-pistachio">{SALE_NAME}</p>
 
-        <p className="display display-lg mt-5">{SALE_DEAL_LINE}</p>
+        <p className="display display-lg mt-4">{SALE_DEAL_LINE}</p>
 
-        <p className="mt-3 text-[0.95rem] leading-relaxed text-shell/60">
+        {/* One line under the deal, not a paragraph. The per-jar rate past
+            two isn't spelled out here because the quantity picker directly
+            below says it the moment anyone asks for a second jar. */}
+        <p className="mt-3 text-sm text-shell/50">
           {SALE_SINGLE_LINE}
           <span aria-hidden="true" className="px-2 text-shell/25">
             ·
           </span>
-          {SALE_TIER_NOTE}
+          ends {SALE_END_LABEL}
         </p>
-
-        <SaleCountdown className="mt-7" />
-
-        <p className="mt-5 text-sm text-shell/40">Ends {SALE_END_LABEL}.</p>
       </div>
     </div>
   );
